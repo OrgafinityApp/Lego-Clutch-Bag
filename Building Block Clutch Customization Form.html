@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .custom-checkbox:checked {
+            background-color: #3B82F6;
+            border-color: #3B82F6;
+        }
+        .section-highlight {
+            transition: all 0.3s ease;
+        }
+        .section-highlight:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen py-8">
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Building Block Clutch Customization Form</h1>
+            <p class="text-gray-600">Select your preferred options for each part of your custom clutch bag</p>
+        </div>
+
+        <form id="customizationForm" onsubmit="prepareEmail()">
+            <!-- Main Faces Section -->
+            <div class="mb-8 p-6 border-2 border-blue-100 rounded-lg section-highlight bg-blue-50">
+                <h2 class="text-xl font-semibold text-blue-800 mb-4">1. Main Faces (Front & Back)</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Face A -->
+                    <div class="p-4 bg-white rounded border">
+                        <h3 class="font-medium text-gray-700 mb-3">Face A</h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Design Type</label>
+                                <select name="faceA_type" class="w-full p-2 border rounded" required>
+                                    <option value="">Select an option</option>
+                                    <option value="Initials/Monogram">Initials/Monogram</option>
+                                    <option value="Geometric Pattern">Geometric Pattern</option>
+                                    <option value="Custom Image">Custom Image</option>
+                                    <option value="Solid Color">Solid Color</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Specify Design</label>
+                                <textarea name="faceA_details" placeholder="Describe your design (e.g., 'Micka' in cursive)" class="w-full p-2 border rounded h-20" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Face B -->
+                    <div class="p-4 bg-white rounded border">
+                        <h3 class="font-medium text-gray-700 mb-3">Face B</h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Design Type</label>
+                                <select name="faceB_type" class="w-full p-2 border rounded" required>
+                                    <option value="">Select an option</option>
+                                    <option value="Heart Design">Heart Design</option>
+                                    <option value="Initials/Monogram">Initials/Monogram</option>
+                                    <option value="Geometric Pattern">Geometric Pattern</option>
+                                    <option value="Solid Color">Solid Color</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Specify Design</label>
+                                <textarea name="faceB_details" placeholder="Describe your design" class="w-full p-2 border rounded h-20" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stripes Section -->
+            <div class="mb-8 p-6 border-2 border-pink-100 rounded-lg section-highlight bg-pink-50">
+                <h2 class="text-xl font-semibold text-pink-800 mb-4">2. Upper & Lower Stripes</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-4 bg-white rounded border">
+                        <h3 class="font-medium text-gray-700 mb-3">Upper Stripe Color</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="upperStripe" value="Light Pink" class="mr-2 custom-checkbox" required>
+                                <span class="inline-block w-4 h-4 bg-pink-300 mr-2"></span> Light Pink
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="upperStripe" value="Light Blue" class="mr-2 custom-checkbox">
+                                <span class="inline-block w-4 h-4 bg-blue-300 mr-2"></span> Light Blue
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="upperStripe" value="White" class="mr-2 custom-checkbox">
+                                <span class="inline-block w-4 h-4 bg-white border mr-2"></span> White
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="upperStripe" value="custom" class="mr-2 custom-checkbox">
+                                <span class="inline-block w-4 h-4 bg-gray-300 mr-2"></span> Custom: 
+                                <input type="text" name="upperStripe_custom" placeholder="Specify color" class="ml-2 border-b px-1 w-24">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-white rounded border">
+                        <h3 class="font-medium text-gray-700 mb-3">Lower Stripe Color</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="lowerStripe" value="Light Pink" class="mr-2 custom-checkbox" required>
+                                <span class="inline-block w-4 h-4 bg-pink-300 mr-2"></span> Light Pink
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="lowerStripe" value="Light Blue" class="mr-2 custom-checkbox">
+                                <span class="inline-block w-4 h-4 bg-blue-300 mr-2"></span> Light Blue
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="lowerStripe" value="White" class="mr-2 custom-checkbox">
+                                <span class="inline-block w-4 h-4 bg-white border mr-2"></span> White
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="lowerStripe" value="custom" class="mr-2 custom-checkbox">
+                                <span class="inline-block w-4 h-4 bg-gray-300 mr-2"></span> Custom: 
+                                <input type="text" name="lowerStripe_custom" placeholder="Specify color" class="ml-2 border-b px-1 w-24">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clutch System -->
+            <div class="mb-8 p-6 border-2 border-yellow-100 rounded-lg section-highlight bg-yellow-50">
+                <h2 class="text-xl font-semibold text-yellow-800 mb-4">3. Clutch Opening System</h2>
+                <div class="p-4 bg-white rounded border">
+                    <div class="space-y-3">
+                        <label class="flex items-center">
+                            <input type="radio" name="clutchColor" value="Gold Tone" class="mr-2 custom-checkbox" required>
+                            <span class="inline-block w-6 h-6 bg-yellow-300 mr-2 rounded"></span> Gold Tone (as shown)
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="clutchColor" value="Silver Tone" class="mr-2 custom-checkbox">
+                            <span class="inline-block w-6 h-6 bg-gray-400 mr-2 rounded"></span> Silver Tone
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="wristStrap" value="yes" class="mr-2 custom-checkbox">
+                            Add optional wrist strap (+$15)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side Panels -->
+            <div class="mb-8 p-6 border-2 border-green-100 rounded-lg section-highlight bg-green-50">
+                <h2 class="text-xl font-semibold text-green-800 mb-4">4. Side Panels (Left & Right)</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-4 bg-white rounded border">
+                        <h3 class="font-medium text-gray-700 mb-3">Main Color</h3>
+                        <select name="sideMainColor" class="w-full p-2 border rounded" required>
+                            <option value="">Select an option</option>
+                            <option value="Turquoise Blue">Turquoise Blue (as shown)</option>
+                            <option value="Bright Pink">Bright Pink</option>
+                            <option value="Black">Black</option>
+                            <option value="White">White</option>
+                            <option value="Custom Color">Custom Color</option>
+                        </select>
+                    </div>
+
+                    <div class="p-4 bg-white rounded border">
+                        <h3 class="font-medium text-gray-700 mb-3">Edge Trim Color</h3>
+                        <select name="sideTrimColor" class="w-full p-2 border rounded" required>
+                            <option value="">Select an option</option>
+                            <option value="Light Pink">Light Pink (as shown)</option>
+                            <option value="White">White</option>
+                            <option value="Same as Main Color">Same as Main Color</option>
+                            <option value="Gold">Gold</option>
+                            <option value="Custom Color">Custom Color</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Details -->
+            <div class="p-6 border-2 border-purple-100 rounded-lg bg-purple-50">
+                <h2 class="text-xl font-semibold text-purple-800 mb-4">Final Details</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Special Instructions</label>
+                        <textarea name="specialInstructions" placeholder="Any additional requests or notes..." class="w-full p-3 border rounded h-24"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Contact Information</label>
+                        <input type="text" name="customerName" placeholder="Your Name" class="w-full p-2 border rounded mb-2" required>
+                        <input type="email" name="customerEmail" placeholder="Email Address" class="w-full p-2 border rounded" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-8">
+                <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                    Submit Customization Request
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function prepareEmail() {
+            event.preventDefault();
+            
+            // Get form values
+            const formData = new FormData(document.getElementById('customizationForm'));
+            const customerName = formData.get('customerName');
+            const customerEmail = formData.get('customerEmail');
+            
+            // Build email body
+            let emailBody = `NEW CUSTOM CLUTCH ORDER\n`;
+            emailBody += `========================\n\n`;
+            emailBody += `Customer: ${customerName}\n`;
+            emailBody += `Email: ${customerEmail}\n\n`;
+            
+            emailBody += `FACE A:\n`;
+            emailBody += `- Design Type: ${formData.get('faceA_type')}\n`;
+            emailBody += `- Details: ${formData.get('faceA_details')}\n\n`;
+            
+            emailBody += `FACE B:\n`;
+            emailBody += `- Design Type: ${formData.get('faceB_type')}\n`;
+            emailBody += `- Details: ${formData.get('faceB_details')}\n\n`;
+            
+            emailBody += `STRIPES:\n`;
+            emailBody += `- Upper Stripe: ${formData.get('upperStripe') === 'custom' ? formData.get('upperStripe_custom') : formData.get('upperStripe')}\n`;
+            emailBody += `- Lower Stripe: ${formData.get('lowerStripe') === 'custom' ? formData.get('lowerStripe_custom') : formData.get('lowerStripe')}\n\n`;
+            
+            emailBody += `CLUTCH SYSTEM:\n`;
+            emailBody += `- Color: ${formData.get('clutchColor')}\n`;
+            emailBody += `- Wrist Strap: ${formData.get('wristStrap') ? 'Yes (+$15)' : 'No'}\n\n`;
+            
+            emailBody += `SIDE PANELS:\n`;
+            emailBody += `- Main Color: ${formData.get('sideMainColor')}\n`;
+            emailBody += `- Trim Color: ${formData.get('sideTrimColor')}\n\n`;
+            
+            emailBody += `SPECIAL INSTRUCTIONS:\n${formData.get('specialInstructions') || 'None'}\n\n`;
+            emailBody += `========================\n`;
+            emailBody += `Submitted: ${new Date().toLocaleString()}`;
+            
+            // Create mailto link
+            const subject = `New Clutch Order - ${customerName}`;
+            const mailtoLink = `mailto:hello@houseofmicka.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Show confirmation message
+            alert('Your email client will open with your customization details. Please review and send the email to complete your order.');
+        }
+    </script>
+<script>window.parent.postMessage({ action: "ready" }, "*"); 
+ 
+window.console = new Proxy(console, {
+  get(target, prop) {
+    if (['log', 'warn', 'error'].includes(prop)) {
+      return new Proxy(target[prop], {
+        apply(fn, thisArg, args) {
+          fn.apply(thisArg, args);
+          window.parent.postMessage({ action: 'console', 
+            type: prop, 
+            args: args.map((arg) => {
+              try {
+                return JSON.stringify(arg).replace(/^["']|["']$/g, '');
+              } catch (e) {
+                return arg;
+              }
+            }) 
+          }, '*');
+        }
+      });
+    }
+    return target[prop];
+  }
+});
+</script></body>
+</html>
